@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Donation - Donation System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="form-header">
+                <h1><i class="fas fa-hand-holding-heart"></i> Make a Donation</h1>
+                <p>Your generosity can change lives. Every contribution counts!</p>
+            </div>
+            
+            <form id="donationForm" class="form">
+                <div class="form-group">
+                    <label for="donorId">Select Donor <span class="required">*</span></label>
+                    <select id="donorId" name="Donor_id" required>
+                        <option value="">-- Select Donor --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="orgId">Select Organization <span class="required">*</span></label>
+                    <select id="orgId" name="Org_id" required>
+                        <option value="">-- Select Organization --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="donationType">Donation Type <span class="required">*</span></label>
+                    <select id="donationType" name="Donation_type" required onchange="toggleDonationDetails()">
+                        <option value="">-- Select Type --</option>
+                        <option value="Monetary">Monetary</option>
+                        <option value="In-Kind">In-Kind</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description <span class="required">*</span></label>
+                    <textarea id="description" name="Description" rows="3" required placeholder="Brief description of your donation"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Donation Date <span class="required">*</span></label>
+                    <input type="date" id="date" name="Date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="Status">
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Failed">Failed</option>
+                    </select>
+                </div>
+                
+                <!-- Monetary Donation Fields -->
+                <div id="monetaryFields" style="display: none;">
+                    <h3>Monetary Details</h3>
+                    <div class="form-group">
+                        <label for="amount">Amount <span class="required">*</span></label>
+                        <input type="number" id="amount" name="Amount" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method <span class="required">*</span></label>
+                        <select id="paymentMethod" name="Payment_method">
+                            <option value="">-- Select Method --</option>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Check">Check</option>
+                            <option value="Online Payment">Online Payment</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transactionId">Transaction ID <span class="required">*</span></label>
+                        <input type="text" id="transactionId" name="Transaction_id" placeholder="TXN123456">
+                    </div>
+                </div>
+                
+                <!-- In-Kind Donation Fields -->
+                <div id="inkindFields" style="display: none;">
+                    <h3>In-Kind Details</h3>
+                    <div class="form-group">
+                        <label for="itemDescription">Item Description <span class="required">*</span></label>
+                        <textarea id="itemDescription" name="Item_description" rows="3" placeholder="Describe the items being donated"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quantity">Quantity <span class="required">*</span></label>
+                        <input type="number" id="quantity" name="Quantity" min="1" placeholder="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deliveryStatus">Delivery Status</label>
+                        <select id="deliveryStatus" name="Delivery_status">
+                            <option value="Pending">Pending</option>
+                            <option value="In Transit">In Transit</option>
+                            <option value="Delivered">Delivered</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check-circle"></i> Submit Donation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/donate.js"></script>
+</body>
+</html>
+
