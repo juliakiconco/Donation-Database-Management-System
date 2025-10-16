@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Donation Management System
 
 A complete donation management system built with PHP, MySQL, and modern web technologies. This system allows organizations to manage donors, track donations (both monetary and in-kind), and generate comprehensive analytics and reports.
@@ -285,3 +286,6 @@ This project is open-source and available for educational and commercial use.
 
 **Built with ❤️ for managing donations efficiently**
 
+=======
+# Donation-Database-Management-System
+>>>>>>> a22936a0f6b6a20055d9845411b7457a7fde0fd0
